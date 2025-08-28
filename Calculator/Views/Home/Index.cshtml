@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "USSR Calculator";
+}
+
+<link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+<link href="https://fonts.googleapis.com/css?family=Nova+Mono" rel="stylesheet">
+
+<div class="calc">
+    <div class="top-part">
+        <a href="#" class="calc-title">Electronics С3-22</a>
+        <div class="back-toppart"></div>
+    </div>
+    <div class="window">
+        <div class="result">
+            <input class="readout" id="display" readonly maxlength="12" value="0">
+            <input class="placehold" type="text" readonly placeholder="888888888888">
+        </div>
+        <div class="plane"></div>
+    </div>
+    <div class="section one">
+        <button class="key" onclick="memoryStore()"><div class="key_before">MS</div></button>
+        <button class="key" onclick="memoryPlus()"><div class="key_before">M+</div></button>
+        <button class="key" onclick="memoryRecall()"><div class="key_before">MR</div></button>
+        <button class="key_red" onclick="clearAll()"><div class="key_before_red">AC</div></button>
+    </div>
+    <div class="section two">
+        <button class="key" onclick="addNumber(7)"><div class="key_before">7</div></button>
+        <button class="key" onclick="addNumber(8)"><div class="key_before">8</div></button>
+        <button class="key" onclick="addNumber(9)"><div class="key_before">9</div></button>
+        <button class="key" onclick="addNumber(4)"><div class="key_before">4</div></button>
+        <button class="key" onclick="addNumber(5)"><div class="key_before">5</div></button>
+        <button class="key" onclick="addNumber(6)"><div class="key_before">6</div></button>
+        <button class="key" onclick="addNumber(1)"><div class="key_before">1</div></button>
+        <button class="key" onclick="addNumber(2)"><div class="key_before">2</div></button>
+        <button class="key" onclick="addNumber(3)"><div class="key_before">3</div></button>
+        <button class="key_long" onclick="addNumber(0)"><div class="key_before_long">0</div></button>
+        <button class="key" onclick="addDecimal()"><div class="key_before">.</div></button>
+    </div>
+    <div class="section three">
+        <button class="key" onclick="setOperation('add')"><div class="key_before">+</div></button>
+        <button class="key" onclick="getPercentage()"><div class="key_before">%</div></button>
+        <button class="key" onclick="setOperation('subtract')"><div class="key_before">-</div></button>
+        <button class="key" onclick="changeSign()"><div class="key_before">+/-</div></button>
+        <button class="key" onclick="setOperation('multiply')"><div class="key_before">×</div></button>
+        <button class="key_vertical" onclick="calculate()"><div class="key_before_vertical">=</div></button>
+        <button class="key" onclick="setOperation('divide')"><div class="key_before">÷</div></button>
+    </div>
+    <div class="btm-part"></div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="loading-text">CALCULATING...</div>
+</div>
